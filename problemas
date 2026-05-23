@@ -1,0 +1,20 @@
+palavras_dis = [cringe, stalkear, hater, vlw, vdd]
+
+meme_dict = {
+            "cringe": "Algo vergonhoso ou constrangedor",
+            "stalkear": "Investigar a vida de alguém online",
+            "hater": "pessoa que está constantemente criticando os outros",
+            "VLW": "abreviação da palavra "valeu",
+            "VDD": abreviação da palavra "verdade"
+            }
+
+print("Olá!")
+wait(1.5)
+print("Esse é o dicionario de girias disponiveis")
+wait(1)
+print(palavras_dis)
+
+
+
+
+
