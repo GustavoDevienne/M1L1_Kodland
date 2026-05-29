@@ -1,18 +1,31 @@
-palavras_dis = [cringe, stalkear, hater, vlw, vdd]
+import time
 
-meme_dict = {
-            "cringe": "Algo vergonhoso ou constrangedor",
-            "stalkear": "Investigar a vida de alguém online",
-            "hater": "pessoa que está constantemente criticando os outros",
-            "VLW": "abreviação da palavra "valeu",
-            "VDD": abreviação da palavra "verdade"
-            }
+palavras_dis = ["cringe", "stalkear", "hater", "vlw", "vdd"]
+
+meme = {
+    "cringe": "Algo vergonhoso ou constrangedor",
+    "stalkear": "Investigar a vida de alguém online",
+    "hater": "Pessoa que está constantemente criticando os outros",
+    "vlw": "Abreviação da palavra 'valeu'",
+    "vdd": "Abreviação da palavra 'verdade'"
+}
 
 print("Olá!")
-wait(1.5)
-print("Esse é o dicionario de girias disponiveis")
-wait(1)
+time.sleep(1.5)
+
+print("Esse é o dicionário de gírias disponíveis:")
+time.sleep(1)
+
 print(palavras_dis)
+time.sleep(1)
+
+while True:
+    q1 = input("Qual dessas palavras você gostaria de ver o significado? ").lower()
+
+    if q1 in meme:
+        print(meme[q1])
+    else:
+        print("Essa palavra não está no dicionário.")
 
 
 
