@@ -1,32 +1,50 @@
-import time
+import discord
+from bot_logic import gen_pass
+from discord.ext import commands
 
-palavras_dis = ["cringe", "stalkear", "hater", "vlw", "vdd"]
 
-meme = {
-    "cringe": "Algo vergonhoso ou constrangedor",
-    "stalkear": "Investigar a vida de alguém online",
-    "hater": "Pessoa que está constantemente criticando os outros",
-    "vlw": "Abreviação da palavra 'valeu'",
-    "vdd": "Abreviação da palavra 'verdade'"
-}
+# A variável intents armazena as permissões do bot
+intents = discord.Intents.default()
+# Ativar a permissão para ler o conteúdo das mensagens
+intents.message_content = True
+# Criar um bot e passar as permissões
+bot = commands.Bot(command_prefix='/', intents=intents)
 
-print("Olá!")
-time.sleep(1.5)
 
-print("Esse é o dicionário de gírias disponíveis:")
-time.sleep(1)
+@bot.command
+#comando hello
+async def hello(ctx):
+    await ctx.send("Hello")
 
-print(palavras_dis)
-time.sleep(1)
+#comando bye
+async def Bye(ctx):
+    await ctx.send("Bye")
 
-while True:
-    q1 = input("Qual dessas palavras você gostaria de ver o significado? ").lower()
+#comando de gerar senhas
+async def gen_pass(ctx):
+    await ctx.send(gen_pass(10))
 
-    if q1 in meme:
-        print(meme[q1])
+
+
+
+@bot.event
+async def on_message(message):
+    if message.author == bot.user:
+        return
+    if message.content.startswith('/hello'):
+        await message.channel.send("Hello!")
+    elif message.content.startswith('/bye'):
+        await message.channel.send("bye")
+    elif message.content.startswith('/cool'):
+        await message.channel.send("yeah i am cool")
+    elif message.content.startswith('/alert'):
+        await message.channel.send("this person don't have aura")
+    elif message.content.startswith('/code'):
+        await message.channel.send(gen_pass)
     else:
-        print("Essa palavra não está no dicionário.")
+        await message.channel.send(message.content)
 
+bot.run(token)
 
 
 
